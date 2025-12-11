@@ -1,0 +1,242 @@
+<UserControl x:Class="MyuSales.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="CellText" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="NoWrap"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="#FFF9FAFB" Margin="8">
+        <!-- ❗ Tek kolon: tam genişlik -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ScrollViewer ile kaydırılabilir içerik -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="8,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- Dönem Filtresi -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Üst KPI -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Dönem KPI -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Durum Özetleri -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Ödeme Yöntemi Detayları -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Son Kasa -->
+                </Grid.RowDefinitions>
+
+            <!-- DÖNEM FİLTRESİ (Expander) -->
+            <Expander Grid.Row="0" Header="Dönem Filtresi" IsExpanded="True" Margin="0,0,0,8">
+                <Border Background="White" CornerRadius="10" Padding="10" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,6,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Orientation="Vertical" Margin="0,0,10,0">
+                            <TextBlock Text="Başlangıç" Foreground="#6B7280"/>
+                            <DatePicker x:Name="DpHFrom" SelectedDateChanged="QuickAny_Changed" SelectedDateFormat="Short" Width="160"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Vertical" Margin="0,0,10,0">
+                            <TextBlock Text="Bitiş" Foreground="#6B7280"/>
+                            <DatePicker x:Name="DpHTo" SelectedDateChanged="QuickAny_Changed" SelectedDateFormat="Short" Width="160"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Orientation="Vertical" Margin="0,0,10,0">
+                            <TextBlock Text="Hızlı filtre" Foreground="#6B7280"/>
+                            <ComboBox x:Name="CboHQuick" SelectionChanged="QuickFilter_Changed" Width="180">
+                                <ComboBoxItem Content="1 hafta"/>
+                                <ComboBoxItem Content="1 ay"/>
+                                <ComboBoxItem Content="3 ay"/>
+                                <ComboBoxItem Content="1 yıl"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="4" Orientation="Vertical">
+                            <TextBlock Text=" " />
+                            <Button Content="Yenile" Click="RefreshHome_Click" Padding="10,6"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Expander>
+
+            <!-- VAR OLAN KPI'LAR -->
+            <UniformGrid Grid.Row="1" Columns="3" Margin="0,0,0,8">
+                <Border Background="White" CornerRadius="10" Padding="12" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Toplam Sipariş" Foreground="#6B7280"/>
+                        <TextBlock x:Name="KpiOrderCount" FontSize="20" FontWeight="Bold"/>
+                        <TextBlock x:Name="KpiOrderCountChange" FontSize="12" Foreground="#10B981" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="White" CornerRadius="10" Padding="12" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Toplam Satış" Foreground="#6B7280"/>
+                        <TextBlock x:Name="KpiTotalZmw" FontSize="20" FontWeight="Bold"/>
+                        <TextBlock x:Name="KpiTotalZmwChange" FontSize="12" Foreground="#10B981" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="White" CornerRadius="10" Padding="12" BorderBrush="#E5E7EB" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Toplam Kalan" Foreground="#6B7280"/>
+                        <TextBlock x:Name="KpiRemainZmw" FontSize="20" FontWeight="Bold"/>
+                        <TextBlock x:Name="KpiRemainZmwChange" FontSize="12" Foreground="#10B981" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- DÖNEM KPI'ları -->
+            <UniformGrid Grid.Row="2" Columns="4" Margin="0,0,0,8">
+                <Border Background="White" CornerRadius="10" Padding="12" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Satış (ZMW)" Foreground="#6B7280"/>
+                        <TextBlock x:Name="KpiSalesZmw" FontSize="20" FontWeight="Bold"/>
+                        <TextBlock x:Name="KpiSalesZmwChange" FontSize="12" Foreground="#10B981" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="White" CornerRadius="10" Padding="12" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Tahsilat (ZMW)" Foreground="#6B7280"/>
+                        <TextBlock x:Name="KpiPaymentsZmw" FontSize="20" FontWeight="Bold"/>
+                        <TextBlock x:Name="KpiPaymentsZmwChange" FontSize="12" Foreground="#10B981" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="White" CornerRadius="10" Padding="12" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Masraf (ZMW)" Foreground="#6B7280"/>
+                        <TextBlock x:Name="KpiExpensesZmw" FontSize="20" FontWeight="Bold"/>
+                        <TextBlock x:Name="KpiExpensesZmwChange" FontSize="12" Foreground="#10B981" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="White" CornerRadius="10" Padding="12" BorderBrush="#E5E7EB" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Net (ZMW)" Foreground="#6B7280"/>
+                        <TextBlock x:Name="KpiNetZmw" FontSize="20" FontWeight="Bold"/>
+                        <TextBlock x:Name="KpiNetZmwChange" FontSize="12" Foreground="#10B981" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- DURUM ÖZETLERİ -->
+            <Grid Grid.Row="3" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Teslimat Durumu -->
+                <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="8" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="Teslimat Durumu" FontWeight="Bold" FontSize="16" Margin="4,2,4,8"/>
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="4">
+                                <TextBlock Text="Tamamlanan" Foreground="#6B7280" FontSize="12"/>
+                                <TextBlock x:Name="StatusDeliveryComplete" FontSize="18" FontWeight="Bold" Foreground="#10B981"/>
+                            </StackPanel>
+                            <StackPanel Margin="4">
+                                <TextBlock Text="Kısmi" Foreground="#6B7280" FontSize="12"/>
+                                <TextBlock x:Name="StatusDeliveryPartial" FontSize="18" FontWeight="Bold" Foreground="#F59E0B"/>
+                            </StackPanel>
+                            <StackPanel Margin="4">
+                                <TextBlock Text="Bekleyen" Foreground="#6B7280" FontSize="12"/>
+                                <TextBlock x:Name="StatusDeliveryNone" FontSize="18" FontWeight="Bold" Foreground="#EF4444"/>
+                            </StackPanel>
+                            <StackPanel Margin="4">
+                                <TextBlock Text="Fazla" Foreground="#6B7280" FontSize="12"/>
+                                <TextBlock x:Name="StatusDeliveryOver" FontSize="18" FontWeight="Bold" Foreground="#DC2626"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Ödeme Durumu -->
+                <Border Grid.Column="1" Background="White" CornerRadius="12" Padding="8" BorderBrush="#E5E7EB" BorderThickness="1" Margin="4,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Ödeme Durumu" FontWeight="Bold" FontSize="16" Margin="4,2,4,8"/>
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="4">
+                                <TextBlock Text="Tamamlanan" Foreground="#6B7280" FontSize="12"/>
+                                <TextBlock x:Name="StatusPaymentComplete" FontSize="18" FontWeight="Bold" Foreground="#10B981"/>
+                            </StackPanel>
+                            <StackPanel Margin="4">
+                                <TextBlock Text="Kısmi" Foreground="#6B7280" FontSize="12"/>
+                                <TextBlock x:Name="StatusPaymentPartial" FontSize="18" FontWeight="Bold" Foreground="#F59E0B"/>
+                            </StackPanel>
+                            <StackPanel Margin="4">
+                                <TextBlock Text="Bekleyen" Foreground="#6B7280" FontSize="12"/>
+                                <TextBlock x:Name="StatusPaymentNone" FontSize="18" FontWeight="Bold" Foreground="#EF4444"/>
+                            </StackPanel>
+                            <StackPanel Margin="4">
+                                <TextBlock Text="Fazla" Foreground="#6B7280" FontSize="12"/>
+                                <TextBlock x:Name="StatusPaymentOver" FontSize="18" FontWeight="Bold" Foreground="#DC2626"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ÖDEME YÖNTEMİ DETAYLARI -->
+            <Border Grid.Row="4" Background="White" CornerRadius="12" Padding="8" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="Ödeme Yöntemi Detayları" FontWeight="Bold" FontSize="16" Margin="4,2,4,8"/>
+                    <DataGrid x:Name="GridPaymentMethods"
+                              AutoGenerateColumns="False"
+                              HeadersVisibility="Column"
+                              IsReadOnly="True"
+                              GridLinesVisibility="None"
+                              AlternationCount="2"
+                              HorizontalAlignment="Stretch"
+                              MaxHeight="200">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Yöntem" Binding="{Binding Method}" Width="*" MinWidth="100"
+                                                ElementStyle="{StaticResource CellText}"/>
+                            <DataGridTextColumn Header="Giriş (ZMW)" Binding="{Binding InAmount, StringFormat='ZMW {0:N0}'}" Width="Auto" MinWidth="120"
+                                                ElementStyle="{StaticResource CellText}"/>
+                            <DataGridTextColumn Header="Çıkış (ZMW)" Binding="{Binding OutAmount, StringFormat='ZMW {0:N0}'}" Width="Auto" MinWidth="120"
+                                                ElementStyle="{StaticResource CellText}"/>
+                            <DataGridTextColumn Header="Net (ZMW)" Binding="{Binding Net, StringFormat='ZMW {0:N0}'}" Width="Auto" MinWidth="120"
+                                                ElementStyle="{StaticResource CellText}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- SON HAREKETLER -->
+            <Border Grid.Row="5" Background="White" CornerRadius="12" Padding="8" BorderBrush="#E5E7EB" BorderThickness="1" Margin="0,8,0,0">
+                <StackPanel>
+                    <TextBlock Text="Son Kasa Hareketleri" FontWeight="Bold" FontSize="16" Margin="4,2,4,8"/>
+                    <DataGrid x:Name="GridHomeLedger"
+                              AutoGenerateColumns="False"
+                              HeadersVisibility="Column"
+                              IsReadOnly="True"
+                              GridLinesVisibility="None"
+                              AlternationCount="2"
+                              HorizontalAlignment="Stretch">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tarih" Binding="{Binding TxDate}" Width="120"/>
+                            <DataGridTextColumn Header="Yön" Binding="{Binding TxType}" Width="80"/>
+                            <DataGridTextColumn Header="Yöntem" Binding="{Binding Method}" Width="120"/>
+                            <DataGridTextColumn Header="Tutar" Binding="{Binding Amount, StringFormat='ZMW {0:N2}'}" Width="140"/>
+                            <DataGridTextColumn Header="Not" Binding="{Binding Note}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,51 @@
+<Window x:Class="MyuSales.Views.SuppliersLoadDialogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tedarikçi Girişi" SizeToContent="WidthAndHeight" WindowStartupLocation="CenterOwner">
+    <Border Background="White" Padding="16">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Row 0: Date / Time -->
+            <TextBlock Text="Tarih" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,8"/>
+            <DatePicker x:Name="DpDate" Grid.Row="0" Grid.Column="1" Margin="0,0,12,8" Width="180" />
+            <TextBlock Text="Saat (HH:mm)" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" Margin="12,0,8,8"/>
+            <TextBox x:Name="TxtTime" Grid.Row="0" Grid.Column="3" Margin="0,0,0,8" Width="120"/>
+
+            <!-- Row 1: Supplier / Material -->
+            <TextBlock Text="Tedarikçi" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,8"/>
+            <ComboBox x:Name="CboSupplier" Grid.Row="1" Grid.Column="1" Margin="0,0,12,8" 
+                      DisplayMemberPath="Name" SelectedValuePath="Id" Width="240"/>
+            <TextBlock Text="Materyal Türü" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="12,0,8,8"/>
+            <ComboBox x:Name="CboMaterial" Grid.Row="1" Grid.Column="3" Margin="0,0,0,8" 
+                      DisplayMemberPath="Name" SelectedValuePath="Id" Width="240"/>
+
+            <!-- Row 2: Ton -->
+            <TextBlock Text="Ton" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,8"/>
+            <TextBox x:Name="TxtTon" Grid.Row="2" Grid.Column="1" Margin="0,0,12,8" Width="120"/>
+
+            <!-- Row 3: Note (large) -->
+            <TextBlock Text="Açıklama" Grid.Row="3" Grid.Column="0" VerticalAlignment="Top" Margin="0,0,8,8"/>
+            <TextBox x:Name="TxtNote" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" 
+                     Margin="0,0,0,8" Height="100" TextWrapping="Wrap" AcceptsReturn="True"/>
+
+            <!-- Row 4: Buttons -->
+            <StackPanel Grid.Row="4" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Kaydet" Padding="16,8" Margin="0,12,8,0" Click="Save_Click" MinWidth="100"/>
+                <Button Content="İptal" Padding="16,8" Margin="0,12,0,0" Click="Cancel_Click" MinWidth="100"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

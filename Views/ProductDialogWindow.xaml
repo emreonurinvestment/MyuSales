@@ -1,0 +1,55 @@
+<Window x:Class="MyuSales.Views.ProductDialogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ürün" Height="300" Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#FFF9FAFB">
+    <Border Margin="12" Padding="16" CornerRadius="12" Background="White" BorderBrush="#E5E7EB" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Ürün adı -->
+            <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+                <TextBlock Text="Ürün adı" Width="140" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtName" Width="320" Height="28" Padding="6,0"/>
+            </StackPanel>
+
+            <!-- Birim -->
+            <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0,0,0,8">
+                <TextBlock Text="Birim" Width="140" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cmbUnit" Width="180" Height="28">
+                    <ComboBoxItem Content="pcs"/>
+                    <ComboBoxItem Content="sqm"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- 1 m²/adet (yalnızca sqm görünür) -->
+            <StackPanel x:Name="SpUnitPerSqm" Orientation="Horizontal" Grid.Row="2" Margin="0,0,0,8" Visibility="Collapsed">
+                <TextBlock Text="1 m² / adet" Width="140" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtUnitPerSqm" Width="120" Height="28" Padding="6,0"/>
+            </StackPanel>
+
+            <Separator Grid.Row="3" Margin="0,4,0,8"/>
+
+            <!-- Boş alan -->
+            <Grid Grid.Row="4"/>
+
+            <!-- Butonlar -->
+            <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+                <!-- Sil: sadece edit modunda görünecek -->
+                <Button x:Name="btnDelete" Content="Sil" Width="110" Height="32" Margin="0,0,8,0"
+                        Background="#dc2626" Foreground="White" Click="Delete_Click" Visibility="Collapsed"/>
+                <Button Content="Vazgeç" Width="110" Height="32" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button Content="Kaydet" Width="110" Height="32" Click="Save_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

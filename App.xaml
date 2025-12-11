@@ -1,0 +1,11 @@
+﻿<Application x:Class="MyuSales.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="Views/Auth/LoginWindow.xaml">
+    <Application.Resources>
+        <!-- Tüm pencerelerde sol-üst ikon: Assets/app.ico (Build Action: Resource, Do not copy) -->
+        <Style TargetType="Window">
+            <Setter Property="Icon" Value="pack://application:,,,/Assets/app.ico"/>
+        </Style>
+    </Application.Resources>
+</Application>

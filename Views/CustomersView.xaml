@@ -1,0 +1,70 @@
+<UserControl x:Class="MyuSales.Views.CustomersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Hücre metni: tek satır, taşarsa ... ve tooltipte tam yazı -->
+        <Style x:Key="CellText" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="NoWrap"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,6">
+            <TextBox x:Name="SearchBox" Width="280" Height="32" Padding="8,0"
+               VerticalContentAlignment="Center" DockPanel.Dock="Right"
+               TextChanged="SearchBox_TextChanged"/>
+            <TextBlock Text="Ara (isim/telefon)" Margin="8,0" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <DataGrid x:Name="Grid"
+                AutoGenerateColumns="False"
+                IsReadOnly="True"
+                CanUserResizeColumns="True"
+                HeadersVisibility="Column"
+                HorizontalScrollBarVisibility="Auto"
+                Background="White"
+                Margin="0"
+                MouseDoubleClick="Grid_MouseDoubleClick">
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Düzenle" Click="EditCustomer_Click"/>
+                        <MenuItem Header="Sil" Click="DeleteCustomer_Click"/>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto" MinWidth="50"
+                              ElementStyle="{StaticResource CellText}"/>
+                    <DataGridTextColumn Header="Müşteri Adı" Binding="{Binding Name}" Width="*" MinWidth="200"
+                              ElementStyle="{StaticResource CellText}"/>
+                    <DataGridTextColumn Header="Telefon" Binding="{Binding Phone}" Width="Auto" MinWidth="120"
+                              ElementStyle="{StaticResource CellText}"/>
+                    <DataGridTextColumn Header="Adres" Binding="{Binding Address}" Width="2*" MinWidth="250"
+                              ElementStyle="{StaticResource CellText}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Sağ-alta butonlar -->
+            <StackPanel Orientation="Horizontal" 
+                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                       Margin="0,0,16,16">
+                <Button Content="🗑️ Sil"
+                  Width="120" Height="44"
+                  Margin="0,0,8,0"
+                  Click="DeleteCustomer_Click"/>
+                <Button Content="+ Yeni Müşteri"
+                  Width="160" Height="44"
+                  Click="NewCustomer_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

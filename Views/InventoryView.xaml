@@ -1,0 +1,123 @@
+﻿<UserControl x:Class="MyuSales.Views.InventoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="CellText" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="NoWrap"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="#FFF9FAFB" Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Üst bar -->
+        <DockPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Margin="0,0,12,0">
+                <TextBlock Text="Envanter" FontSize="20" FontWeight="Bold" Margin="0,0,8,0"/>
+                <Button Content="+ Stok Girişi" Width="130" Height="30" Click="AddStockIn_Click"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <TextBox x:Name="SearchBox" Width="260" Height="30" Padding="8,0"
+                         VerticalContentAlignment="Center" Margin="0,0,8,0"
+                         TextChanged="SearchBox_TextChanged"/>
+                <Button Content="Giriş geçmişi" Width="130" Height="30" Click="OpenHistory_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Sol tablo -->
+        <DataGrid x:Name="Grid"
+                  Grid.Row="1" Grid.Column="0"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserResizeColumns="True"
+                  HeadersVisibility="Column"
+                  Background="White">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ürün" Binding="{Binding ProductName}" Width="2*" MinWidth="220" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Birim" Binding="{Binding Unit}" Width="Auto" MinWidth="80" ElementStyle="{StaticResource CellText}"/>
+
+                <DataGridTemplateColumn Header="Giriş Toplamı" Width="Auto" MinWidth="140">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource CellText}">
+                                <TextBlock.Text>
+                                    <MultiBinding StringFormat="{}{0:0.##} {1}">
+                                        <Binding Path="TotalIn"/>
+                                        <Binding Path="Unit"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="Teslimat Toplamı" Width="Auto" MinWidth="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource CellText}">
+                                <TextBlock.Text>
+                                    <MultiBinding StringFormat="{}{0:0.##} {1}">
+                                        <Binding Path="TotalOut"/>
+                                        <Binding Path="Unit"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="Stokta" Width="Auto" MinWidth="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock FontWeight="Bold" Style="{StaticResource CellText}">
+                                <TextBlock.Text>
+                                    <MultiBinding StringFormat="{}{0:0.##} {1}">
+                                        <Binding Path="InStock"/>
+                                        <Binding Path="Unit"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Sağ özet -->
+        <Border Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" Padding="12"
+                Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8">
+            <StackPanel>
+                <TextBlock Text="Toplam Stok (Ürün Bazında)" FontWeight="Bold" Margin="0,0,0,8"/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="SummaryList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,2">
+                                    <TextBlock Text="{Binding ProductName}" DockPanel.Dock="Left"/>
+                                    <TextBlock DockPanel.Dock="Right" FontWeight="Bold">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0:0.##} {1}">
+                                                <Binding Path="InStock"/>
+                                                <Binding Path="Unit"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

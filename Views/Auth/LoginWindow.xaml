@@ -1,0 +1,147 @@
+﻿<Window x:Class="MyuSales.Views.Auth.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Giriş" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize" Width="520" Height="420"
+        Background="#0F172A">
+    <Window.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Background" Value="#111827"/>
+            <Setter Property="BorderBrush" Value="#1F2937"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E5E7EB"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="#E5E7EB"/>
+            <Setter Property="Background" Value="#1F2937"/>
+            <Setter Property="BorderBrush" Value="#374151"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+        <Style TargetType="PasswordBox">
+            <Setter Property="Foreground" Value="#E5E7EB"/>
+            <Setter Property="Background" Value="#1F2937"/>
+            <Setter Property="BorderBrush" Value="#374151"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#E5E7EB"/>
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="BorderBrush" Value="#1D4ED8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- Animasyonlar -->
+        <Storyboard x:Key="SlideLoginIn">
+            <DoubleAnimation Storyboard.TargetName="LoginPanelTranslate"
+                             Storyboard.TargetProperty="X"
+                             From="-300" To="0" Duration="0:0:0.25" />
+            <DoubleAnimation Storyboard.TargetName="LoginPanel"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0" To="1" Duration="0:0:0.25" />
+        </Storyboard>
+        <Storyboard x:Key="SlideRegisterIn">
+            <DoubleAnimation Storyboard.TargetName="RegisterPanelTranslate"
+                             Storyboard.TargetProperty="X"
+                             From="300" To="0" Duration="0:0:0.25" />
+            <DoubleAnimation Storyboard.TargetName="RegisterPanel"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0" To="1" Duration="0:0:0.25" />
+        </Storyboard>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="MyuSales" FontSize="22" FontWeight="Bold" Foreground="#93C5FD"
+                   HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <Grid>
+                <!-- Seçim -->
+                <Grid x:Name="Chooser" Visibility="Visible">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Margin="0,8" HorizontalAlignment="Center">
+                        <TextBlock Text="Devam etmek için seçim yap" FontSize="16" FontWeight="Bold"
+                                   HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                        <TextBlock Text="Giriş yap veya yeni kullanıcı oluştur" Opacity="0.8"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                        <Button Content="Giriş Yap" Width="160" Click="BtnShowLogin_Click" Margin="0,0,10,0"/>
+                        <Button Content="Kayıt Ol" Width="160" Background="#10B981" BorderBrush="#059669" Click="BtnShowRegister_Click"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Giriş paneli -->
+                <Grid x:Name="LoginPanel" Visibility="Collapsed" Opacity="0">
+                    <Grid.RenderTransform>
+                        <TranslateTransform x:Name="LoginPanelTranslate" X="0"/>
+                    </Grid.RenderTransform>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,10" HorizontalAlignment="Center">
+                        <TextBlock Text="Giriş Yap" FontSize="16" FontWeight="Bold"/>
+                        <TextBlock Text="Kullanıcı adı ve şifre" Opacity="0.8" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Margin="0,6,0,0">
+                        <TextBlock Text="Kullanıcı Adı"/>
+                        <TextBox x:Name="TxtLoginUser" />
+                        <TextBlock Text="Şifre" Margin="0,8,0,0"/>
+                        <PasswordBox x:Name="TxtLoginPass"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                            <Button Content="Geri" Background="#374151" BorderBrush="#4B5563" Click="BtnBack_Click" Margin="0,0,8,0"/>
+                            <Button Content="Giriş" Width="110" Click="BtnLogin_Click"/>
+                        </StackPanel>
+                        <TextBlock x:Name="LblLoginErr" Foreground="#FCA5A5" Visibility="Collapsed" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Kayıt paneli -->
+                <Grid x:Name="RegisterPanel" Visibility="Collapsed" Opacity="0">
+                    <Grid.RenderTransform>
+                        <TranslateTransform x:Name="RegisterPanelTranslate" X="0"/>
+                    </Grid.RenderTransform>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,10" HorizontalAlignment="Center">
+                        <TextBlock Text="Kayıt Ol" FontSize="16" FontWeight="Bold"/>
+                        <TextBlock Text="AdminKey ile yeni kullanıcı oluştur" Opacity="0.8" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Margin="0,6,0,0">
+                        <TextBlock Text="Kullanıcı Adı"/>
+                        <TextBox x:Name="TxtRegUser"/>
+                        <TextBlock Text="Şifre" Margin="0,8,0,0"/>
+                        <PasswordBox x:Name="TxtRegPass"/>
+                        <TextBlock Text="AdminKey" Margin="0,8,0,0"/>
+                        <PasswordBox x:Name="TxtRegAdminKey"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                            <Button Content="Geri" Background="#374151" BorderBrush="#4B5563" Click="BtnBack_Click" Margin="0,0,8,0"/>
+                            <Button Content="Kayıt Ol" Width="110" Background="#10B981" BorderBrush="#059669" Click="BtnRegister_Click"/>
+                        </StackPanel>
+                        <TextBlock x:Name="LblRegErr" Foreground="#FCA5A5" Visibility="Collapsed" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
